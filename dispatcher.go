@@ -30,7 +30,7 @@ func CreateDispatcherService() (*DispatcherService, error) {
 	err = service.dependencyResolver.LoadPluginConfigurations(service.DB.Plugins)
 	if err != nil {
 		log.Printf("Warning: Failed to load plugin configurations: %v", err)
-		log.Printf("Continuing without dependency resolution")
+		log.Printf("Continuing; the configurations reload when an analysis names a plugin")
 	} else {
 		log.Printf("Dependency resolver initialized successfully")
 	}
